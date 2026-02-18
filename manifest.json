@@ -28,6 +28,7 @@
       "default_value": "gnome-terminal",
       "options": [
         {"text": "Gnome (gnome-terminal)", "value": "gnome-terminal"},
+        {"text": "Ghostty (ghostty)", "value": "ghostty"},
         {"text": "Xfce (xfce4-terminal)", "value": "xfce4-terminal"},
         {"text": "KDE Terminal (konsole)", "value": "konsole"},
         {"text": "Terminator (terminator)", "value": "terminator"}

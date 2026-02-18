@@ -45,6 +45,7 @@ Access **Preferences > Extensions** in Ulauncher to set up:
 
 ## 🛠 Troubleshooting
 - **IDE won't open**: Ensure the `idea_bin` path is correct and the file has execution permissions.
+- **Ghostty not opening in the working directory**: This is a known [issue](https://github.com/ghostty-org/ghostty/discussions/9508). To work around it, add `gtk-single-instance = false` to your Ghostty configuration file (`~/.config/ghostty/config`).
 - **Sonar Scan fails**: Verify your SonarQube Server/Docker is running on the configured port.
 
 ## 📄 License

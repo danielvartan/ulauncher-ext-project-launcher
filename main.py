@@ -104,7 +104,16 @@ class ItemEnterEventListener(EventListener):
                 args += ["-x", "bash"]
             subprocess.Popen(args)
 
-        # 4. GNOME Terminal / Default
+        # 4. Ghostty
+        elif "ghostty" in terminal:
+            args = [terminal, f"--working-directory={path}"]
+            if command:
+                args += ["-e", "bash", "-ic", command]
+            else:
+                args += ["--", "bash"]
+            subprocess.Popen(args)
+
+        # 5. GNOME Terminal / Default
         else:
             args = [terminal, "--working-directory", path, "--"]
             if command:
