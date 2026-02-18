@@ -119,6 +119,7 @@ class ItemEnterEventListener(EventListener):
         path = data.get("path")
         
         idea_bin = extension.expand_path(extension.preferences.get('idea_bin', ''))
+        positron_bin = extension.expand_path(extension.preferences.get('positron_bin', 'positron'))
         git_tool = extension.expand_path(extension.preferences.get('git_tool', ''))
         terminal = extension.preferences.get('terminal_emulator', 'gnome-terminal')
 
@@ -130,6 +131,7 @@ class ItemEnterEventListener(EventListener):
                 ExtensionResultItem(icon='images/git-icon.png', name="Git Tool", on_enter=ExtensionCustomAction({"action": "run_git", "path": path})),
                 ExtensionResultItem(icon='images/intellij-idea-ide-icon.png', name="Open in IntelliJ IDEA", on_enter=ExtensionCustomAction({"action": "run_idea", "path": path})),
                 ExtensionResultItem(icon='images/visual-studio-code-icon.png', name="Open in VS Code", on_enter=ExtensionCustomAction({"action": "run_code", "path": path})),
+                ExtensionResultItem(icon='images/positron-icon.png', name="Open in Positron", on_enter=ExtensionCustomAction({"action": "run_positron", "path": path})),
                 ExtensionResultItem(icon='images/terminal-icon.png', name="Open in Terminal", on_enter=ExtensionCustomAction({"action": "run_terminal", "path": path})),
                 ExtensionResultItem(icon='images/sonar-icon.png', name=f"Run {sonar_label}", on_enter=ExtensionCustomAction({"action": "run_sonar", "path": path}))
             ])
@@ -145,13 +147,22 @@ class ItemEnterEventListener(EventListener):
         
         elif action == "run_code":
             subprocess.Popen(
-                    ["code", path], 
-                    cwd=path, 
-                    start_new_session=True,
-                    stdout=subprocess.DEVNULL, 
-                    stderr=subprocess.DEVNULL
-                )
-        
+                ["code", path],
+                cwd=path,
+                start_new_session=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL
+            )
+
+        elif action == "run_positron":
+            subprocess.Popen(
+                [positron_bin, path],
+                cwd=path,
+                start_new_session=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL
+            )
+
         elif action == "run_terminal":
             self.run_terminal_command(terminal, path)
 

@@ -41,6 +41,13 @@
       "description": "Full path to the IntelliJ IDEA executable (bin/idea)"
     },
     {
+      "id": "positron_bin",
+      "type": "input",
+      "name": "Positron Path",
+      "default_value": "/usr/share/positron/bin/positron",
+      "description": "Full path to the Positron executable (bin/positron)"
+    },
+    {
       "id": "git_tool",
       "type": "input",
       "name": "Git Tool Path",
